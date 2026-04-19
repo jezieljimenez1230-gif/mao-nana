@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Papa ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  font-family:'Quicksand',sans-serif;
+  background:linear-gradient(135deg,#ff9aa2,#ffd1d1);
+  height:100vh;
+  overflow:hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  color:white;
+}
+
+/* START SCREEN */
+#startScreen{
+  position:fixed;
+  inset:0;
+  background:linear-gradient(135deg,#ff9aa2,#ffd1d1);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  z-index:999;
+  cursor:pointer;
+}
+
+#startScreen h1{
+  font-size:22px;
+  animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.05)}
+}
+
+/* TITLE */
+#title{
+  position:fixed;
+  top:20px;
+  left:50%;
+  transform:translateX(-50%);
+  font-size:22px;
+  font-weight:700;
+  text-shadow:0 0 10px rgba(255,255,255,0.7);
+  animation:heartbeat 1.8s infinite;
+}
+
+@keyframes heartbeat{
+  0%,100%{transform:translateX(-50%) scale(1)}
+  50%{transform:translateX(-50%) scale(1.08)}
+}
+
+#gift{
+  font-size:90px;
+  cursor:pointer;
+  position:absolute;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  animation:float 2s infinite ease-in-out;
+}
+
+@keyframes float{
+  0%,100%{transform:translate(-50%,-50%) translateY(0)}
+  50%{transform:translate(-50%,-50%) translateY(-10px)}
+}
+
+.msg{
+  display:none;
+  max-width:340px;
+  padding:18px;
+  background:rgba(255,210,210,0.25);
+  border-radius:18px;
+  backdrop-filter:blur(6px);
+  line-height:1.6;
+  position:absolute;
+  animation:fade 0.8s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(10px)}
+  to{opacity:1; transform:translateY(0)}
+}
+
+#msg1{top:35%;}
+#msg2{top:45%;}
+
+#balloon{
+  display:none;
+  font-size:80px;
+  position:absolute;
+  top:40%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+}
+
+.pop{
+  animation:pop .25s ease;
+}
+@keyframes pop{
+  0%{transform:translate(-50%,-50%) scale(1)}
+  50%{transform:translate(-50%,-50%) scale(1.3)}
+  100%{transform:translate(-50%,-50%) scale(1)}
+}
+
+.confetti{
+  position:absolute;
+  width:8px;
+  height:8px;
+  background:#fff;
+  animation:fall 3s linear forwards;
+}
+
+@keyframes fall{
+  to{transform:translateY(100vh);opacity:0}
+}
+
+.sparkle{
+  position:absolute;
+  width:6px;
+  height:6px;
+  background:#fff;
+  border-radius:50%;
+  animation:spark 2s linear forwards;
+}
+
+@keyframes spark{
+  to{transform:translateY(-200px);opacity:0}
+}
+
+#musicBtn{
+  position:fixed;
+  top:15px;
+  right:15px;
+  border:none;
+  padding:10px 14px;
+  border-radius:20px;
+  cursor:pointer;
+  font-weight:bold;
+  background:white;
+  color:#ff6b6b;
+}
+
+</style>
+</head>
+<body>
+
+<!-- START SCREEN -->
+<div id="startScreen" onclick="startExperience()">
+  <h1>Tap to Start 💖</h1>
+</div>
+
+<div id="title">❤️ Happy Birthday Papa ❤️</div>
+<button id="musicBtn" onclick="toggleMusic()">🎶 Music</button>
+
+<div id="gift" onclick="openGift()">🎁</div>
+
+<div id="msg1" class="msg"></div>
+<div id="msg2" class="msg"></div>
+
+<div id="balloon" onclick="popBalloon()">🎈</div>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/24/audio_3b1a7f6c5a.mp3">
+</audio>
+
+<audio id="openSound">
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_c8c8a73467.mp3">
+</audio>
+
+<script>
+let giftClicks=0;
+let balloonClicks=0;
+let musicOn=false;
+
+function startExperience(){
+  document.getElementById("startScreen").style.display="none";
+  document.getElementById("music").play();
+  musicOn=true;
+}
+
+const text1="🎂 Happy Birthday Papa ❤️\n\nThank you for being our strength and inspiration.";
+
+const text2=`Happy Birthday Papa ❤️\n\nDaghang salamat sa imong gugma, sakripisyo, ug pag-atiman sa among pamilya.\n\nIkaw ang among kusog ug inspirasyon.\n\nGihigugma ka namo pirme ❤️\n— From: Orpha Mae ✨`;
+
+function typeText(id,text){
+  const el=document.getElementById(id);
+  el.style.display="block";
+  el.innerHTML="";
+  let i=0;
+  (function type(){
+    if(i<text.length){
+      el.innerHTML+=text[i++];
+      setTimeout(type,28);
+    }
+  })();
+}
+
+function openGift(){
+  giftClicks++;
+
+  if(giftClicks===3){
+    document.getElementById("gift").style.display="none";
+    document.getElementById("openSound").play();
+
+    spawnConfetti();
+    spawnSparkles();
+
+    typeText("msg1",text1);
+
+    setTimeout(()=>{
+      document.getElementById("balloon").style.display="block";
+    },2000);
+  }
+}
+
+function popBalloon(){
+  balloonClicks++;
+  const b=document.getElementById("balloon");
+
+  b.classList.remove("pop");
+  void b.offsetWidth;
+  b.classList.add("pop");
+
+  if(balloonClicks===3){
+    b.style.display="none";
+    typeText("msg2",text2);
+  }
+}
+
+function spawnConfetti(){
+  for(let i=0;i<100;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.top="-10px";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3000);
+  }
+}
+
+function spawnSparkles(){
+  for(let i=0;i<30;i++){
+    let s=document.createElement("div");
+    s.className="sparkle";
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),2000);
+  }
+}
+
+function toggleMusic(){
+  const m=document.getElementById("music");
+  musicOn=!musicOn;
+  musicOn?m.play():m.pause();
+}
+</script>
+
+</body>
+</html>
